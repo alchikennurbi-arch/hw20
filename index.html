@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expensio Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="profile">
+          <div class="avatar">
+            <img
+              style="width: 100%; border-radius: 50px; height: 100%"
+              src="assets/Screenshot 2026-02-05 at 09.46.42.png"
+              alt=""
+            />
+          </div>
+          <p class="user-name">Janice Chandler</p>
+        </div>
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active">Home</a>
+          <a href="#" class="nav-item">Expenses</a>
+          <a href="#" class="nav-item">Trips</a>
+          <a href="#" class="nav-item">Approvals</a>
+          <a href="#" class="nav-item">Settings</a>
+          <a href="#" class="nav-item">Support</a>
+        </nav>
+        <div class="logo">EXPENSIO</div>
+      </aside>
+
+      <main class="main-content">
+        <div class="inp">
+          <input class="subject" type="text" placeholder="Subject" />
+          <input
+            class="employee"
+            type="text"
+            name=""
+            id=""
+            placeholder="Employee"
+          />
+          <input class="team" type="text" name="" id="" placeholder="Team" />
+          <input
+            class="amount"
+            type="text"
+            name=""
+            id=""
+            placeholder="Amount"
+          />
+          <button
+            class="btn"
+            style="
+              background-color: #1abc9c;
+              color: white;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+            "
+          >
+            Add
+          </button>
+        </div>
+        <header class="top-row">
+          <div class="card pending-tasks">
+            <h3>Pending Tasks</h3>
+            <div class="table1">
+              <div class="linetop1">
+                <div class="line1">
+                  <p>Pending Approvals</p>
+                  <span class="pendingr">0</span>
+                </div>
+                <div class="line1">
+                  <p>New Trips Registered</p>
+                  <span class="tripsr">0</span>
+                </div>
+                <div class="line1">
+                  <p>Unreported Expenses</p>
+                  <span class="uexpensesr">0</span>
+                </div>
+                <div class="line1">
+                  <p>Upcoming Expenses</p>
+                  <span class="upexpensesr">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card recent-expenses">
+            <h3>Recent Expenses</h3>
+            <div class="table">
+              <div class="linetop">
+                <p>Subject</p>
+                <p>Employee</p>
+                <p>Team</p>
+                <p>Amount</p>
+              </div>
+              <div class="line"></div>
+            </div>
+          </div>
+        </header>
+
+        <section class="quick-access card">
+          <h3>Quick Access</h3>
+          <div class="action-buttons">
+            <button class="btn new">+ New expense</button>
+            <button class="btn">+ Add receipt</button>
+            <button class="btn">+ Create report</button>
+            <button class="btn">+ Create trip</button>
+          </div>
+          <div class="inputs"></div>
+        </section>
+
+        <section class="charts-row">
+          <div class="cardchart-card">
+            <h3>Team Spending Trend</h3>
+            <div class="chart-placeholder">
+              <img
+                width="100%"
+                src="assets/Screenshot 2026-02-05 at 09.54.47.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="cardchart-card">
+            <h3>Day-to-Day Expenses</h3>
+            <div class="chart-placeholder">
+              <img
+                width="100%"
+                src="assets/Screenshot 2026-02-05 at 09.55.44.png"
+                alt=""
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      let btn = document.querySelector(".btn");
+      let subject = document.querySelector(".subject");
+      console.log(subject.value);
+      let employee = document.querySelector(".employee");
+      let team = document.querySelector(".team");
+      let amount = document.querySelector(".amount");
+      let subjectOut = document.querySelector(".subjectout");
+      let employeeOut = document.querySelector(".employeeout");
+      let teamOut = document.querySelector(".teamout");
+      let amountOut = document.querySelector(".amountout");
+
+      btn.addEventListener("click", function () {
+        let table = document.querySelector(".table");
+        let box = document.createElement("div");
+        box.innerHTML = `
+              <div class="line">
+               <p class="subjectout">${subject.value}</p>
+                <p class="employeeout">${employee.value}</p>
+                <p class="teamout">${team.value}</p>
+                <p class="amountout">${amount.value}</p>
+                </div>
+           `;
+
+        table.appendChild(box);
+      });
+      let newBtn = document.querySelector(".new");
+      let card = document.querySelector(".quick-access");
+      newBtn.addEventListener("click", function () {
+        newBtn.style.outline = "1px solid #1abc9c";
+        let box = document.createElement("div");
+        box.innerHTML = `
+        <div class="inputs">
+            <input type="text" class="pending" placeholder="Pending Approvals">
+            <input type="text" class="trips" placeholder="New Trips Registered" name="" id="">
+            <input type="text" class="uexpenses" placeholder="Unreported Expenses" name="" id="">
+            <input type="text" class="upexpenses" placeholder="Upcoming Expenses" name="" id="">
+            <button class="add" style="background-color:  #1abc9c; color: white; border: none; padding: 10px 20px; border-radius: 5px;" >Add</button>
+          </div>
+        `;
+        card.appendChild(box);
+        let pending = document.querySelector(".pending");
+        let trips = document.querySelector(".trips");
+        let uexpenses = document.querySelector(".uexpenses");
+        let upexpenses = document.querySelector(".upexpenses");
+        let pendingr = document.querySelector(".pendingr");
+        let tripsr = document.querySelector(".tripsr");
+        let uexpensesr = document.querySelector(".uexpensesr");
+        let upexpensesr = document.querySelector(".upexpensesr");
+        let add = document.querySelector(".add");
+
+        add.addEventListener("click", function () {
+          pendingr.textContent = pending.value;
+          tripsr.textContent = trips.value;
+          uexpensesr.textContent = uexpenses.value;
+          upexpensesr.textContent = upexpenses.value;
+        });
+      });
+    </script>
+  </body>
+</html>
